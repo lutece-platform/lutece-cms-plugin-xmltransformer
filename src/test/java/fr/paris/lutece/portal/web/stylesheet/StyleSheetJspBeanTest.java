@@ -280,7 +280,9 @@ public class StyleSheetJspBeanTest extends LuteceTestCase
     {
         MockHttpServletRequest request = adminRequest( );
         request.addParameter( Parameters.STYLESHEET_ID, "999999" );
-        _instance.getModifyStyleSheet( _models, request );
+        // through the controller, as the admin page does: the action methods need the response it sets
+        request.addParameter( "view", "modifyStyleSheet" );
+        _instance.processController( request, new RedirectResponse( ) );
 
         assertNotNull( AdminMessageService.getMessage( request ) );
     }
@@ -311,7 +313,8 @@ public class StyleSheetJspBeanTest extends LuteceTestCase
     {
         MockHttpServletRequest request = adminRequest( );
         request.addParameter( Parameters.STYLESHEET_ID, Integer.toString( _stylesheet.getId( ) ) );
-        _instance.getConfirmRemoveStyleSheet( request );
+        request.addParameter( "view", "confirmRemoveStyleSheet" );
+        _instance.processController( request, new RedirectResponse( ) );
 
         AdminMessage message = AdminMessageService.getMessage( request );
         assertNotNull( message );
@@ -406,7 +409,8 @@ public class StyleSheetJspBeanTest extends LuteceTestCase
         {
             MockHttpServletRequest confirm = adminRequest( );
             confirm.addParameter( Parameters.STYLESHEET_ID, Integer.toString( _stylesheet.getId( ) ) );
-            _instance.getConfirmRemoveStyleSheet( confirm );
+            confirm.addParameter( "view", "confirmRemoveStyleSheet" );
+            _instance.processController( confirm, new RedirectResponse( ) );
             AdminMessage message = AdminMessageService.getMessage( confirm );
             assertNotNull( message );
             assertEquals( AdminMessage.TYPE_STOP, message.getType( ) );

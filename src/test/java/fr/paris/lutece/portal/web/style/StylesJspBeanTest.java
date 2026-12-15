@@ -256,8 +256,10 @@ public class StylesJspBeanTest extends LuteceTestCase
         AdminUserUtils.registerAdminUserWithRight( request, new AdminUser( ), StylesJspBean.RIGHT_MANAGE_STYLE );
 
         instance.init( request, StylesJspBean.RIGHT_MANAGE_STYLE );
-        
-        instance.getConfirmRemoveStyle( style.getId( ), request );
+        // through the controller, as the admin page does: the action methods need the response it sets
+        request.addParameter( "id", Integer.toString( style.getId( ) ) );
+        request.addParameter( "view", "getConfirmRemoveStyle" );
+        instance.processController( request, new MockHttpServletResponse( ) );
         AdminMessage message = AdminMessageService.getMessage( request );
         assertNotNull( message );
     }
@@ -374,11 +376,15 @@ public class StylesJspBeanTest extends LuteceTestCase
      * @throws AccessDeniedException
      */
     @Test
-    public void testDoRemoveStyle( )
+    public void testDoRemoveStyle( ) throws AccessDeniedException
     {
         MockHttpServletRequest request = new MockHttpServletRequest( );
+        AdminUserUtils.registerAdminUserWithRight( request, new AdminUser( ), StylesJspBean.RIGHT_MANAGE_STYLE );
+        instance.init( request, StylesJspBean.RIGHT_MANAGE_STYLE );
         request.addParameter( "id", Integer.toString( style.getId( ) ) );
-        instance.doRemoveStyle( style.getId( ), request );
+        // through the controller, as the admin page does: the action methods need the response it sets
+        request.addParameter( "action", "removeStyle" );
+        instance.processController( request, new MockHttpServletResponse( ) );
         assertNull( StyleHome.findByPrimaryKey( style.getId( ) ) );
     }
 
