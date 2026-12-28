@@ -60,7 +60,8 @@ import fr.paris.lutece.portal.service.message.AdminMessage;
 import fr.paris.lutece.portal.service.message.AdminMessageService;
 import fr.paris.lutece.portal.service.template.AppTemplateService;
 import fr.paris.lutece.portal.service.upload.MultipartItem;
-import fr.paris.lutece.portal.service.util.AppLogService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import fr.paris.lutece.portal.service.xsl.XslSecurityService;
 import fr.paris.lutece.portal.util.mvc.admin.MVCAdminJspBean;
 import fr.paris.lutece.portal.util.mvc.admin.annotations.Controller;
@@ -88,6 +89,7 @@ import jakarta.servlet.http.HttpServletRequest;
 @Controller( controllerJsp = "ManageStyleSheets.jsp", controllerPath = "jsp/admin/style/", right = StyleSheetJspBean.RIGHT_MANAGE_STYLESHEET, securityTokenEnabled = true )
 public class StyleSheetJspBean extends MVCAdminJspBean
 {
+    private static final Logger LOGGER = LogManager.getLogger( );
     /** Right to manage the stylesheets */
     public static final String RIGHT_MANAGE_STYLESHEET = "XMLTRANSFORMER_STYLESHEET_MANAGEMENT";
 
@@ -473,7 +475,7 @@ public class StyleSheetJspBean extends MVCAdminJspBean
         }
         catch( Exception e )
         {
-            AppLogService.debug( "Invalid XSL stylesheet: {}", e.getMessage( ), e );
+            LOGGER.debug( "Invalid XSL stylesheet: {}", e.getMessage( ), e );
 
             return false;
         }
