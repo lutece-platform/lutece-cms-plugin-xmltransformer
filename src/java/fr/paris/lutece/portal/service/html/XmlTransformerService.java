@@ -33,6 +33,7 @@
  */
 package fr.paris.lutece.portal.service.html;
 
+import fr.paris.lutece.portal.service.util.RepeatedErrorLog;
 import java.io.ByteArrayInputStream;
 import java.io.StringReader;
 import java.util.Map;
@@ -54,6 +55,7 @@ import fr.paris.lutece.util.xml.XmlTransformer;
 public final class XmlTransformerService
 {
     private static final Logger LOGGER = LogManager.getLogger( );
+    private static final RepeatedErrorLog XSL_ERRORS = new RepeatedErrorLog( LOGGER );
     private static final String XSLSOURCE_STYLE_PREFIX_ID = UniqueIDGenerator.getNewId( );
     private static final String LOGGER_XML_CONTENT = "lutece.debug.xmlContent";
     private static final String ERROR_MESSAGE_XSL_TRANSFORMATION = "An error occurred during XSL transformation. The requested operation was blocked for security reasons.";
@@ -166,7 +168,7 @@ public final class XmlTransformerService
         catch( Exception e )
         {
             strContent = ERROR_MESSAGE_XSL_TRANSFORMATION;
-            LOGGER.error( "XSL transformation error for stylesheet {}", strStyleSheetId, e );
+            XSL_ERRORS.error( String.valueOf( strStyleSheetId ), "XSL transformation error for stylesheet " + strStyleSheetId, e );
         }
 
         return strContent;
@@ -200,7 +202,7 @@ public final class XmlTransformerService
         catch( Exception e )
         {
             strContent = ERROR_MESSAGE_XSL_TRANSFORMATION;
-            LOGGER.error( "XSL transformation error for stylesheet {}", strStyleSheetId, e );
+            XSL_ERRORS.error( String.valueOf( strStyleSheetId ), "XSL transformation error for stylesheet " + strStyleSheetId, e );
         }
 
         return strContent;
