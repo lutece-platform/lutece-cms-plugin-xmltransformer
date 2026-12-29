@@ -159,7 +159,8 @@ public final class XmlTransformerService
 
         try
         {
-            _log.debug( strXml );
+            // the document may hold the data of a user: only its size is written
+            _log.debug( "XSL transformation of a document of {} character(s) with the stylesheet {}", strXml.length( ), strStyleSheetId );
             strContent = xmlTransformer.transform( sourceDocument, sourceStyleSheet, strStyleSheetId, params, outputProperties );
         }
         catch( Exception e )
